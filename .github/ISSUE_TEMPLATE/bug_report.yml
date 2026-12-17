@@ -1,0 +1,42 @@
+name: Bug Report / バグ報告
+description: Report a crash, visual glitch, or conversion issue / クラッシュ・表示崩れ・変換エラーの報告
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting an issue! Please fill in the fields below. (English / 日本語どちらも可)
+  - type: dropdown
+    id: game_version
+    attributes:
+      label: Steam Game Version / ゲームバージョン
+      description: Check the bottom-right corner of the title screen / タイトル画面右下の表記
+      options:
+        - "Ver. 1.1.2 (Latest Steam)"
+        - "Other / その他"
+    validations:
+      required: true
+  - type: input
+    id: os_info
+    attributes:
+      label: OS / Environment
+      placeholder: "e.g. Windows 11 64-bit / Steam Deck (Proton)"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the bug / 不具合の内容
+      description: What happened, and in which scene or step? / どのシーン・手順で何が起きたか
+      placeholder: "e.g. Visual glitch during Act01_Chapter03_Trial06 cut-in..."
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: BepInEx\LogOutput.log
+      description: Paste relevant lines from BepInEx\LogOutput.log (or Player.log) if available
+      render: text
+    validations:
+      required: false
