@@ -70,11 +70,17 @@ def process_textures_in_bundle(sf: dict[str, Any], res_s_buf: bytes | None) -> t
         stream_off, stream_sz, path_len = struct.unpack_from("<QIi", d, idx_arch - 16)
         blob_pos = p0 + 84
         (blob_len,) = struct.unpack_from("<i", d, blob_pos)
+        blob_aligned = (blob_len + 3) & ~3
+        stream_offset_pos = idx_arch - 16
+        is_swizzled = False
         max_bh_log2 = 4
-        if blob_len >= 12:
-            val = struct.unpack_from("<i", d, blob_pos + 12)[0]
-            if 0 <= val <= 5:
-                max_bh_log2 = val
+        if blob_len >= 16 and blob_pos + 4 + blob_aligned + 4 == stream_offset_pos:
+            # Recognize the Tegra block-linear header rather than treating
+            # any platform blob adjacent to m_StreamData as swizzled.
+            version, header_size, max_bh, flags = struct.unpack_from("<IIII", d, blob_pos + 4)
+            if version == 0 and header_size == 32 and flags == 0x10007 and 0 <= max_bh <= 5:
+                is_swizzled = True
+                max_bh_log2 = max_bh
         tex_entries.append(
             {
                 "obj": o,
@@ -92,10 +98,11 @@ def process_textures_in_bundle(sf: dict[str, Any], res_s_buf: bytes | None) -> t
                 "stream_sz": stream_sz,
                 "idx_arch": idx_arch,
                 "path_len": path_len,
+                "is_swizzled": is_swizzled,
             }
         )
 
-    if not any(t["blob_len"] > 0 for t in tex_entries):
+    if not any(t["is_swizzled"] for t in tex_entries):
         return res_s_buf, 0
 
     tex_entries.sort(key=lambda x: x["stream_off"])
@@ -105,12 +112,18 @@ def process_textures_in_bundle(sf: dict[str, Any], res_s_buf: bytes | None) -> t
 
     for t in tex_entries:
         raw_tex = res_s_buf[t["stream_off"] : t["stream_off"] + t["stream_sz"]]
-        if t["blob_len"] > 0:
+        if t["is_swizzled"]:
             out_tex = deswizzle_texture_all_mips(raw_tex, t["width"], t["height"], t["fmt"], t["mip_cnt"], t["max_bh_log2"])
             deswizzled += 1
         else:
             out_tex = raw_tex
 
+        # GPU texture upload pointers must be 16-byte aligned. Leave zero
+        # padding between textures in the rebuilt .resS resource stream.
+        pad = (-cur_off) & 15
+        if pad:
+            new_chunks.append(b"\x00" * pad)
+            cur_off += pad
         new_off = cur_off
         new_sz = len(out_tex)
         new_chunks.append(out_tex)
@@ -121,7 +134,7 @@ def process_textures_in_bundle(sf: dict[str, Any], res_s_buf: bytes | None) -> t
         d[t["p0"] + 29] = 0  # m_IsPreProcessed = 0
         struct.pack_into("<QI", d, t["idx_arch"] - 16, new_off, new_sz)
 
-        if t["blob_len"] > 0:
+        if t["is_swizzled"]:
             blob_aligned = (t["blob_len"] + 3) & ~3
             # Zero out m_PlatformBlob array (len=0) + inline image data (len=0) cleanly
             before = bytes(d[: t["blob_pos"]])
