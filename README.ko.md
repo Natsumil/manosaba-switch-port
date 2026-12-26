@@ -107,7 +107,7 @@ flowchart LR
 
 ## 🚀 빠른 설치
 
-1. [**Releases**](https://github.com/Natsumil/manosaba-switch-port/releases/latest)에서 최신 **`ManosabaSwitchPort_Public_v1.0.1.zip`**을 다운로드하여 압축 해제합니다.
+1. [**Releases**](https://github.com/Natsumil/manosaba-switch-port/releases/latest)에서 최신 **`ManosabaSwitchPort_Public_v1.0.2.zip`**을 다운로드하여 압축 해제합니다.
 2. **`setup.bat`**을 더블클릭합니다.
 3. 자동 감지된 Steam 게임 폴더를 확인합니다(감지되지 않으면 `manosaba.exe`가 있는 폴더를 드래그 앤 드롭).
 4. **추출 완료된 Switch RomFS 폴더**를 드래그 앤 드롭하고 **Enter**를 누릅니다.

@@ -107,7 +107,7 @@ flowchart LR
 
 ## 🚀 快速開始
 
-1. 前往 [**Releases**](https://github.com/Natsumil/manosaba-switch-port/releases/latest) 下載最新的 **`ManosabaSwitchPort_Public_v1.0.1.zip`** 並解壓縮。
+1. 前往 [**Releases**](https://github.com/Natsumil/manosaba-switch-port/releases/latest) 下載最新的 **`ManosabaSwitchPort_Public_v1.0.2.zip`** 並解壓縮。
 2. 雙擊執行 **`setup.bat`**。
 3. 確認自動偵測到的 Steam 遊戲資料夾（或手動拖入包含 `manosaba.exe` 的資料夾）。
 4. 拖入您**已解包的 Switch 版 RomFS 資料夾**並按下 **Enter**。

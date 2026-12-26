@@ -107,7 +107,7 @@ flowchart LR
 
 ## 🚀 導入手順
 
-1. [**Releases**](https://github.com/Natsumil/manosaba-switch-port/releases/latest) から最新の **`ManosabaSwitchPort_Public_v1.0.1.zip`** をダウンロードして展開します。
+1. [**Releases**](https://github.com/Natsumil/manosaba-switch-port/releases/latest) から最新の **`ManosabaSwitchPort_Public_v1.0.2.zip`** をダウンロードして展開します。
 2. **`setup.bat`** をダブルクリックします。
 3. 自動検出された Steam 版フォルダを確認（見つからない場合は `manosaba.exe` のあるフォルダをドラッグ＆ドロップ）します。
 4. **展開済みの Switch 版 RomFS フォルダ** をドラッグ＆ドロップして **Enter** を押します。
