@@ -385,8 +385,17 @@ def build_empty_refl_blob(globals_sz: int, mat_sz: int) -> bytes:
         sb = s.encode("utf-8")
         return struct.pack("<I", len(sb)) + sb + b"\x00" * ((4 - (len(sb) & 3)) & 3)
 
-    hdr = struct.pack("<7I", 202012090, 0, 0, 0, 0, 0, 2)
-    return hdr + padded_str("$Globals") + struct.pack("<4I", globals_sz, 0, 0, 0) + padded_str("UnityPerMaterial") + struct.pack("<4I", mat_sz, 0, 0, 0)
+    # Unity 6 reflection blobs are tagged as program type 3.  Each constant
+    # buffer is its padded name followed by size and two reserved words; the
+    # whole blob ends with a zero word.  The previous format here used type 0,
+    # inserted a bogus buffer count, and added an extra word per buffer.
+    hdr = struct.pack("<6I", 202012090, 3, 0, 0, 0, 0)
+    return (
+        hdr
+        + padded_str("$Globals") + struct.pack("<3I", globals_sz, 0, 0)
+        + padded_str("UnityPerMaterial") + struct.pack("<3I", mat_sz, 0, 0)
+        + struct.pack("<I", 0)
+    )
 
 
 def pack_subprogram_blob(entries: list[bytes]) -> bytes:
