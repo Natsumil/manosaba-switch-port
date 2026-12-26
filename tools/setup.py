@@ -61,7 +61,7 @@ def find_steam_manosaba_dir() -> Path | None:
 
 def main() -> int:
     print("================================================================")
-    print("  ManosabaSwitchPort - Local Asset Converter & Installer (v1.0.0)")
+    print("  ManosabaSwitchPort - Local Asset Converter & Installer (v1.0.1)")
     print("  Zero game assets included / Pure Python 3 (no pip required)")
     print("================================================================\n")
 

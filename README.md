@@ -107,7 +107,7 @@ flowchart LR
 
 ## 🚀 Quick Start
 
-1. Download the latest **`ManosabaSwitchPort_Public_v1.0.0.zip`** from [**Releases**](https://github.com/Natsumil/manosaba-switch-port/releases/latest) and extract it anywhere.
+1. Download the latest **`ManosabaSwitchPort_Public_v1.0.1.zip`** from [**Releases**](https://github.com/Natsumil/manosaba-switch-port/releases/latest) and extract it anywhere.
 2. Double-click **`setup.bat`**.
 3. Confirm the auto-detected Steam folder (or drag & drop the folder containing `manosaba.exe`).
 4. Drag & drop your **extracted Switch RomFS folder** and press **Enter**.
